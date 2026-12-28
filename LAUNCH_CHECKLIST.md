@@ -9,5 +9,5 @@
 - [x] GitHubリポジトリ tabulane/updateradar を作成しpush
 - [x] GitHub Actions CI 成功
 - [x] GitHub Release v1.0.0 公開（VSIX添付）
-- [ ] Marketplace Trusted Publishing ポリシーを追加（tabulane / updateradar / publish.yml）
-- [ ] publish ワークフローを実行し公開
+- [x] Marketplace Trusted Publishing ポリシーを追加（tabulane / updateradar / publish.yml）
+- [x] publish ワークフローを実行し公開（`Published tabulane.updateradar v1.0.0`、管理画面で Verifying 状態を確認）
