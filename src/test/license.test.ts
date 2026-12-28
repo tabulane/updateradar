@@ -67,3 +67,16 @@ test("missing product_id fails before any network call", async () => {
   assert.equal(outcome.ok, false);
   assert.equal(called, false);
 });
+
+test("all-access product id also grants Pro", async () => {
+  const store = new MemoryStore();
+  const manager = new LicenseManager(
+    store,
+    () => "",
+    fakeFetch(200, { success: true, uses: 1, purchase: {} }),
+    () => "all-access-id"
+  );
+  const outcome = await manager.verify("KEY-ALT", true);
+  assert.equal(outcome.ok, true);
+  assert.equal(await manager.isPro(), true);
+});

@@ -16,11 +16,23 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "keywords": ["dependencies", "npm", "outdated", "updates", "package.json", "audit"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dependencies",
+    "npm",
+    "outdated",
+    "updates",
+    "package.json",
+    "audit"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#1E2433",
+    "theme": "dark"
+  },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "compile": "tsc -p ./",
@@ -32,12 +44,30 @@
   },
   "contributes": {
     "commands": [
-      { "command": "updateradar.checkNow", "title": "UpdateRadar: Check Dependencies Now" },
-      { "command": "updateradar.exportReport", "title": "UpdateRadar: Export Report (Pro)" },
-      { "command": "updateradar.openPurchasePage", "title": "UpdateRadar: Buy Pro License" },
-      { "command": "updateradar.activateLicense", "title": "UpdateRadar: Activate License Key" },
-      { "command": "updateradar.deactivateLicense", "title": "UpdateRadar: Deactivate License Key" },
-      { "command": "updateradar.showLicenseStatus", "title": "UpdateRadar: Show License Status" }
+      {
+        "command": "updateradar.checkNow",
+        "title": "UpdateRadar: Check Dependencies Now"
+      },
+      {
+        "command": "updateradar.exportReport",
+        "title": "UpdateRadar: Export Report (Pro)"
+      },
+      {
+        "command": "updateradar.openPurchasePage",
+        "title": "UpdateRadar: Buy Pro License"
+      },
+      {
+        "command": "updateradar.activateLicense",
+        "title": "UpdateRadar: Activate License Key"
+      },
+      {
+        "command": "updateradar.deactivateLicense",
+        "title": "UpdateRadar: Deactivate License Key"
+      },
+      {
+        "command": "updateradar.showLicenseStatus",
+        "title": "UpdateRadar: Show License Status"
+      }
     ],
     "configuration": {
       "title": "UpdateRadar",
@@ -51,6 +81,11 @@
           "type": "string",
           "default": "FchcVBynAF9EjxXDFnyuuw==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "updateradar.allAccessProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
     }

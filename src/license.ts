@@ -1,10 +1,14 @@
-﻿/**
+/**
  * Gumroad license verification.
  *
  * Uses POST https://api.gumroad.com/v2/licenses/verify with form-encoded
  * `product_id` and `license_key`. A successful HTTP response is NOT enough:
  * refunded / chargebacked / cancelled purchases still return success:true,
  * so those flags are checked explicitly.
+ *
+ * Two product IDs are accepted: this extension's own Gumroad product and
+ * the optional Tabulane All-Access subscription product. A key issued for
+ * either product activates Pro.
  *
  * The license key itself is stored by the caller in VS Code SecretStorage.
  * This module never logs the key.
@@ -51,8 +55,14 @@ export class LicenseManager {
   constructor(
     private readonly secrets: SecretStore,
     private readonly getProductId: () => string,
-    private readonly fetchFn: FetchFn = fetch
+    private readonly fetchFn: FetchFn = fetch,
+    private readonly getAltProductId: () => string = () => ""
   ) {}
+
+  private productIds(): string[] {
+    const ids = [this.getProductId().trim(), this.getAltProductId().trim()].filter(Boolean);
+    return [...new Set(ids)];
+  }
 
   async getStoredKey(): Promise<string | undefined> {
     return this.secrets.get(LICENSE_KEY_SECRET);
@@ -68,29 +78,43 @@ export class LicenseManager {
     }
   }
 
-  /** True only when a previously verified state matches the current product. */
+  /** True only when a previously verified state matches an accepted product. */
   async isPro(): Promise<boolean> {
-    const productId = this.getProductId().trim();
-    if (!productId) return false;
+    const ids = this.productIds();
+    if (ids.length === 0) return false;
     const state = await this.getState();
-    return !!state && state.productId === productId;
+    return !!state && ids.includes(state.productId);
   }
 
   /**
-   * Verify a key against Gumroad and, on success, cache the entitlement.
-   * `incrementUses` should be true only for an explicit activation, so that
-   * routine startup re-checks do not inflate Gumroad's use counter.
+   * Verify a key against Gumroad (own product first, then All-Access) and,
+   * on success, cache the entitlement. `incrementUses` should be true only
+   * for an explicit activation, so routine startup re-checks do not inflate
+   * Gumroad's use counter.
    */
   async verify(licenseKey: string, incrementUses: boolean): Promise<VerifyOutcome> {
-    const productId = this.getProductId().trim();
-    if (!productId) {
+    const ids = this.productIds();
+    if (ids.length === 0) {
       return { ok: false, reason: "Gumroad product_id is not configured yet." };
     }
     const key = licenseKey.trim();
     if (!key) {
       return { ok: false, reason: "License key is empty." };
     }
+    let lastReason = "This license key is not valid for this product.";
+    for (const productId of ids) {
+      const outcome = await this.verifyWith(productId, key, incrementUses);
+      if (outcome.ok) return outcome;
+      lastReason = outcome.reason;
+    }
+    return { ok: false, reason: lastReason };
+  }
 
+  private async verifyWith(
+    productId: string,
+    key: string,
+    incrementUses: boolean
+  ): Promise<VerifyOutcome> {
     let response: Response;
     try {
       const body = new URLSearchParams();
