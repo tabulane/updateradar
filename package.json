@@ -44,12 +44,12 @@
       "properties": {
         "updateradar.purchaseUrl": {
           "type": "string",
-          "default": "",
+          "default": "https://tabulane.gumroad.com/l/updateradar-pro",
           "description": "URL of the Gumroad product page. Set this before publishing."
         },
         "updateradar.gumroadProductId": {
           "type": "string",
-          "default": "",
+          "default": "FchcVBynAF9EjxXDFnyuuw==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
         }
       }
