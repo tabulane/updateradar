@@ -1,0 +1,66 @@
+{
+  "name": "updateradar",
+  "displayName": "UpdateRadar - Dependency Update Watcher",
+  "description": "Check npm dependencies against the registry and see what's outdated locally in VS Code. Pro unlocks report export.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/updateradar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/updateradar/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["dependencies", "npm", "outdated", "updates", "package.json", "audit"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "updateradar.checkNow", "title": "UpdateRadar: Check Dependencies Now" },
+      { "command": "updateradar.exportReport", "title": "UpdateRadar: Export Report (Pro)" },
+      { "command": "updateradar.openPurchasePage", "title": "UpdateRadar: Buy Pro License" },
+      { "command": "updateradar.activateLicense", "title": "UpdateRadar: Activate License Key" },
+      { "command": "updateradar.deactivateLicense", "title": "UpdateRadar: Deactivate License Key" },
+      { "command": "updateradar.showLicenseStatus", "title": "UpdateRadar: Show License Status" }
+    ],
+    "configuration": {
+      "title": "UpdateRadar",
+      "properties": {
+        "updateradar.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "updateradar.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
