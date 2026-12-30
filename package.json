@@ -2,7 +2,7 @@
   "name": "updateradar",
   "displayName": "UpdateRadar - Dependency Update Watcher",
   "description": "Check npm dependencies against the registry and see what's outdated locally in VS Code. Pro unlocks report export.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tabulane",
   "license": "MIT",
   "repository": {
@@ -84,7 +84,7 @@
         },
         "updateradar.allAccessProductId": {
           "type": "string",
-          "default": "",
+          "default": "GAvZUdcqLS-XBgHiMd9l8A==",
           "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
